@@ -52,29 +52,29 @@ export default function ExpenseTracker() {
   }, {} as Record<string, number>);
 
   return (
-    <div className="max-w-5xl mx-auto p-6 font-sans text-gray-800">
-      <h1 className="text-4xl font-bold text-center mb-8 text-indigo-600">💸 Expense Tracker</h1>
+    <div className="max-w-5xl mx-auto p-4 sm:p-6 font-sans text-gray-800">
+      <h1 className="text-3xl sm:text-4xl font-bold text-center mb-6 sm:mb-8 text-indigo-600">💸 Expense Tracker</h1>
 
       {/* Budget Summary */}
-      <div className="grid grid-cols-3 gap-6 mb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
         <div className="bg-indigo-50 p-4 rounded-lg shadow-sm text-center">
           <p className="text-sm text-gray-500">Monthly Budget</p>
-          <h3 className="text-2xl font-semibold text-indigo-700">₹{budget}</h3>
+          <h3 className="text-xl sm:text-2xl font-semibold text-indigo-700">₹{budget}</h3>
         </div>
         <div className="bg-red-50 p-4 rounded-lg shadow-sm text-center">
           <p className="text-sm text-gray-500">Spent</p>
-          <h3 className="text-2xl font-semibold text-red-600">₹{totalSpent}</h3>
+          <h3 className="text-xl sm:text-2xl font-semibold text-red-600">₹{totalSpent}</h3>
         </div>
         <div className={`p-4 rounded-lg shadow-sm text-center ${remaining < 0 ? 'bg-orange-100' : 'bg-green-50'}`}>
           <p className="text-sm text-gray-500">Remaining</p>
-          <h3 className={`text-2xl font-semibold ${remaining < 0 ? 'text-orange-600' : 'text-green-600'}`}>
+          <h3 className={`text-xl sm:text-2xl font-semibold ${remaining < 0 ? 'text-orange-600' : 'text-green-600'}`}>
             ₹{remaining}
           </h3>
         </div>
       </div>
 
       {/* Budget Progress Bar */}
-      <div className="mb-10">
+      <div className="mb-8">
         <p className="text-sm text-gray-600 mb-1">Budget Usage</p>
         <div className="w-full bg-gray-200 rounded-full h-4">
           <div
@@ -86,7 +86,7 @@ export default function ExpenseTracker() {
       </div>
 
       {/* Expense Form */}
-      <div className="grid grid-cols-5 gap-4 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 mb-10">
         <input
           type="number"
           placeholder="Amount"
@@ -139,8 +139,8 @@ export default function ExpenseTracker() {
       {/* Category Summary */}
       {expenses.length > 0 && (
         <div className="mb-10">
-          <h2 className="text-xl font-semibold mb-4 text-gray-700">Spending by Category</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <h2 className="text-lg sm:text-xl font-semibold mb-4 text-gray-700">Spending by Category</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {Object.entries(categoryTotals)
               .sort(([, a], [, b]) => b - a)
               .map(([category, total]) => (
@@ -155,7 +155,7 @@ export default function ExpenseTracker() {
 
       {/* Expense List */}
       <div>
-        <h2 className="text-xl font-semibold mb-4 text-gray-700">Recent Expenses</h2>
+        <h2 className="text-lg sm:text-xl font-semibold mb-4 text-gray-700">Recent Expenses</h2>
         {expenses.length === 0 ? (
           <p className="text-gray-500 italic">No expenses yet. Start tracking!</p>
         ) : (
@@ -163,10 +163,10 @@ export default function ExpenseTracker() {
             {expenses.map((exp) => (
               <div
                 key={exp.id}
-                className="grid grid-cols-5 gap-4 items-center bg-white p-3 rounded-md shadow-sm border hover:shadow-md transition"
+                className="grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-4 items-center bg-white p-3 rounded-md shadow-sm border hover:shadow-md transition"
               >
                 <span className="font-medium text-indigo-700">₹{exp.amount}</span>
-                <span>{exp.description}</span>
+                <span className="truncate">{exp.description}</span>
                 <span className="text-sm text-gray-600">{exp.category}</span>
                 <span className="text-sm text-gray-500">{exp.date}</span>
                 <button
